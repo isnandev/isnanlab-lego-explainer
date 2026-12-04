@@ -1,0 +1,13 @@
+# Voiceover and text-to-speech
+
+## Choose the voice source
+
+1. Use the supplied recording or the provider or voice the user requested. If neither is specified, check the tools and project for a usable TTS setup that is already authorized, such as a local Piper voice or a configured speech service. Choose a voice that supports the narration language.
+2. If choosing a new provider, prefer **Gemini Flash TTS Preview on the Gemini API free tier**. Check Google's speech generation, pricing, and deprecation docs for the current model ID. Verify that both input and audio output are free for the selected model, request mode, and project and that the available quota is sufficient. If the preview has been retired, use an eligible free-tier Gemini Flash TTS successor. If free access or authorized external processing is unavailable, use an available local TTS option or ask the user which voice source to use. Paid tiers, enabling billing, and paid fallbacks require explicit approval. [Speech generation](https://aistudio.google.com/docs/speech-generation) · [Pricing](https://aistudio.google.com/docs/pricing) · [Model deprecations](https://aistudio.google.com/docs/deprecations).
+3. Check for an authorized configured credential without printing its value. If Gemini setup requires a key and the user has supplied no usable key, ask whether to set up Gemini before taking setup actions or sending the script. Continue story and shot work while waiting. Once approved, use the platform's secure secret input if available or have the user configure `GEMINI_API_KEY` in the local environment. Keep the key out of chat, logs, source code, Remotion props, and browser bundles. Run cloud synthesis in a local script or server-side process. [API key setup](https://aistudio.google.com/docs/api-key).
+
+## Generate and align the narration
+
+- Follow [Human Voice](human-voice.md) for spoken phrasing, model-specific direction, voice auditions, and the audio edit. Test a short excerpt in the actual narration language before generating the full track.
+- Synthesize by scene or short groups of phrases. Decode each result to a local audio file and measure its real duration. Check for missing lines, repeated lines, clipped words, excessive pauses, and unexpected speech in the output. Keep the spoken script and display captions separate when a phonetic spelling is needed for TTS.
+- Store the actual speech cue timings and align captions, cuts, gestures, and mechanism changes to them. Mix against music and effects, then listen again at playback speed. Keep the resulting audio and cue data local so opening or rendering the composition does not call the TTS service.

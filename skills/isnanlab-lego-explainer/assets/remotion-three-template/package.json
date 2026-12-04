@@ -1,0 +1,28 @@
+{
+  "name": "isnanlab-explainer-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "render": "remotion render src/index.tsx VerticalExplainer out/explainer.mp4 --gl=angle --concurrency=3",
+    "typecheck": "tsc --noEmit",
+    "character:import": "node scripts/import-character.mjs character/creator.html"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.6.1",
+    "@remotion/cli": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.548",
+    "three": "0.170.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.170.0",
+    "typescript": "5.9.3"
+  }
+}

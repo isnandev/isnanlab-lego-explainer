@@ -1,0 +1,10 @@
+# Quality review before delivery
+
+Review the draft or rendered excerpts first, then verify the exact exported file you plan to deliver. Fix concrete findings, rerender the affected material, and check the final export again. Record which checks ran and any unresolved issues.
+
+1. **Story and accuracy.** Confirm that a viewer can follow the problem, action, mechanism, and outcome at normal speed. Verify technical claims against reliable sources. Check that a hypothetical outcome, simplified cutaway, or illustrative timing is clear whenever it could be mistaken for a measured result.
+2. **Animation and framing.** Inspect the opening, key state changes, every cut into and out of a mechanism, and the payoff. Watch moving excerpts or the full cut. At phone size, check subject visibility and caption safe areas for the default 9:16 composition. Look for clipped props, floating feet, slipping grips, flicker, unintentionally reversed screen direction, and an obstacle or character changing position between cuts. Check the requested character preset as rendered.
+3. **Voiceover and sound.** Listen to the dry voice and the export. Check pronunciation, consistent voice and accent, varied pacing, natural breath and pauses, and intelligibility over music and effects. Review joins for sudden shifts in pitch or energy, clipped words, and accidental spoken stage directions. Compare captions with spoken words and check timing, reading speed, and contrast. Confirm key actions land on the intended narration cues. Use [Human Voice](human-voice.md) to fix weak takes.
+4. **Final file.** Decode the entire file and verify its aspect ratio, resolution, frame rate, duration, and expected audio stream. Inspect the opening and the ending from the encoded file. Confirm that the filename and format match the requested deliverable and that the editable source or assets are present when requested.
+
+Keep the delivery note brief. Mention what was actually checked. If playback or listening is unavailable, use decoded frames, timestamps, and audio measurements to verify what you can, and identify the missing perceptual check in the handoff.

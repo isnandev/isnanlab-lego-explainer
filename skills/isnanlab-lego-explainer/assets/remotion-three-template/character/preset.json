@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "appearance": {
+    "hairStyle": "curly",
+    "glasses": true,
+    "top": "hoodie",
+    "topColor": "#b85240"
+  }
+}
