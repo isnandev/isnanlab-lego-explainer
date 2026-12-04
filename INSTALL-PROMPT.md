@@ -9,7 +9,6 @@ Pasang skill isnanlab-lego-explainer dari repo publik GitHub isnandev/isnanlab-l
 
 2. Pasang skill secara global untuk semua agent yang didukung:
    npx -y skills add isnandev/isnanlab-lego-explainer --skill isnanlab-lego-explainer --agent "*" --copy --yes --global
-   Repo ini publik dan bisa diakses tanpa login GitHub. Di Windows, gunakan npx.cmd jika PowerShell memblokir npx.ps1.
 
 3. Jalankan `npx -y skills ls -g`. Periksa lokasi instalasi dan pastikan template Remotion dan Three.js, Character Creator, Human Voice, dan panduan review kualitas tersedia.
 
