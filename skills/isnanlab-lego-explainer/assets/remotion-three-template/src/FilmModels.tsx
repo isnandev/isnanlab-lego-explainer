@@ -216,19 +216,8 @@ export function Rain({time, center, count = 260, opacity = .25}: {time: number; 
   return <lineSegments geometry={geometry} frustumCulled={false}><lineBasicMaterial color="#c2e3ea" transparent opacity={opacity} depthWrite={false} /></lineSegments>;
 }
 
-export function Driver({appearance, amount}: {appearance: Appearance; amount: number}) {
-  const rig = useMemo(() => createPresenter({...appearance, mouth: appearance.mouth ?? 'serious'}), [appearance]);
-  useLayoutEffect(() => {
-    rig.setFrame(amount * 5, 30, 'idle');
-    rig.head.rotation.set(-.055 * amount, -.18 - amount * .09, -.027 * amount);
-    rig.arms.forEach((arm, i) => {
-      const side = i === 0 ? -1 : 1;
-      arm.shoulder.rotation.set(-1.21 + amount * .08, 0, -side * .12);
-      arm.elbow.rotation.set(-.42, side * .11, 0);
-      arm.wrist.rotation.set(.25, .16 * side, 0);
-    });
-    rig.mouth.scale.y = 1 - amount * .15;
-  }, [rig, amount]);
+function useCharacterRig(appearance: Appearance) {
+  const rig = useMemo(() => createPresenter(appearance), [appearance]);
   useLayoutEffect(() => () => {
     const materials = new Set<Material>();
     const geometries = new Set<BufferGeometry>();
@@ -241,6 +230,29 @@ export function Driver({appearance, amount}: {appearance: Appearance; amount: nu
     geometries.forEach((geometry) => geometry.dispose());
     materials.forEach((material) => material.dispose());
   }, [rig]);
+  return rig;
+}
+
+export function CharacterModel({appearance}: {appearance: Appearance}) {
+  const rig = useCharacterRig(appearance);
+  useLayoutEffect(() => {rig.setFrame(0, 30, 'reference');}, [rig]);
+  return <primitive object={rig.object} />;
+}
+
+export function Driver({appearance, amount}: {appearance: Appearance; amount: number}) {
+  const drivingAppearance = useMemo(() => ({...appearance, mouth: appearance.mouth ?? 'serious'}), [appearance]);
+  const rig = useCharacterRig(drivingAppearance);
+  useLayoutEffect(() => {
+    rig.setFrame(amount * 5, 30, 'idle');
+    rig.head.rotation.set(-.055 * amount, -.18 - amount * .09, -.027 * amount);
+    rig.arms.forEach((arm, i) => {
+      const side = i === 0 ? -1 : 1;
+      arm.shoulder.rotation.set(-1.21 + amount * .08, 0, -side * .12);
+      arm.elbow.rotation.set(-.42, side * .11, 0);
+      arm.wrist.rotation.set(.25, .16 * side, 0);
+    });
+    rig.mouth.scale.y = 1 - amount * .15;
+  }, [rig, amount]);
   return <group position={[-.59,-.37,-.57]} rotation={[0,.09 + amount * .08,-.045 * amount]} scale={.83}>
     <primitive object={rig.object} />
   </group>;

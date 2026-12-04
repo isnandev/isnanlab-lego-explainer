@@ -1,9 +1,15 @@
 ---
 name: isnanlab-lego-explainer
-description: Create and revise cinematic explainer videos with blocky 3D characters, Remotion, and Three.js. Use for narrated visual storytelling, technical cutaways, character customization, and video exports. Includes a runnable vertical video template and bundled Remotion and Shot Director references.
+description: Create and revise cinematic explainer videos with LEGO-style 3D characters, Remotion, and Three.js. Use for narrated storytelling, technical cutaways, named casts, character creation from reference images, and video exports. Includes a runnable vertical template and bundled Remotion and Shot Director references.
 ---
 
 Default to a vertical **9:16 composition at 1080 × 1920** for new work. Use the aspect ratio explicitly requested by the user. For revisions, preserve the existing format unless the user asks for a new one.
+
+## Confirm the cast before production
+
+For a video with characters, look for the user's existing cast config, character presets, or approved references. If no character setup was provided, ask the user first how many characters they want, their names and roles, and each character's look. Offer editable suggestions for details the user wants help choosing. Use the [character config and preview workflow](references/character-and-assets.md) to render a labeled preview of each new or redesigned character. Share the actual previews and get the user's approval before producing the video with that cast. Script and shot planning can continue while approval is pending.
+
+When the user provides an image for a character, use [image-to-character](references/image-to-character.md). Match the visible features with a reusable 3D rig in LEGO style and submit the converted character preview for approval.
 
 ## Build the story
 
@@ -16,7 +22,7 @@ Default to a vertical **9:16 composition at 1080 × 1920** for new work. Use the
 
 ## Start from the template
 
-For a new project, copy [the Remotion and Three.js template](assets/remotion-three-template/README.md) to the target project. It includes the Blocky Character Creator, its reusable Three.js rig and importer, and sample road, car, cockpit, rain, and brake cutaway assets. Reuse an existing user's character rig or preset when provided. See [the preset workflow](references/character-and-assets.md) for integration.
+For a new project, copy [the Remotion and Three.js template](assets/remotion-three-template/README.md) to the target project. It includes the Blocky Character Creator, its reusable Three.js rig and importer, a multi-character config and preview composition, and sample road, car, cockpit, rain, and brake cutaway assets.
 
 ## Open references as needed
 

@@ -7,6 +7,7 @@
     "studio": "remotion studio src/index.tsx",
     "render": "remotion render src/index.tsx VerticalExplainer out/explainer.mp4 --gl=angle --concurrency=3",
     "typecheck": "tsc --noEmit",
+    "character:preview": "remotion render src/index.tsx CharacterPreview out/characters --sequence --image-format=png --gl=angle --is-production=false",
     "character:import": "node scripts/import-character.mjs character/creator.html"
   },
   "dependencies": {

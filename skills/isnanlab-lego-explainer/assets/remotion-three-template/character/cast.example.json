@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "leadCharacterId": "ardi",
+  "characters": [
+    {
+      "id": "ardi",
+      "name": "Ardi",
+      "role": "Pengemudi",
+      "style": "Kasual dengan jaket hijau tua",
+      "appearance": {
+        "skin": "#b57c52",
+        "hairStyle": "sidepart",
+        "hairColor": "#211b18",
+        "eyeColor": "#3a2b23",
+        "facialHair": "none",
+        "mouth": "neutral",
+        "top": "jacket",
+        "topColor": "#2c6654",
+        "accent": "#ddc498",
+        "pantsColor": "#26374c",
+        "shoeColor": "#23272c",
+        "glasses": false
+      }
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "role": "Mekanik",
+      "style": "Pakaian bengkel warna tembaga dan kacamata",
+      "appearance": {
+        "skin": "#885739",
+        "hairStyle": "curly",
+        "hairColor": "#211923",
+        "eyeColor": "#442c22",
+        "facialHair": "none",
+        "marks": false,
+        "top": "hoodie",
+        "topColor": "#bf6749",
+        "accent": "#f0d8b7",
+        "pantsColor": "#34534f",
+        "shoeColor": "#eadbc0",
+        "glasses": true
+      }
+    }
+  ]
+}

@@ -1,29 +1,9 @@
 import {AbsoluteFill, Composition, registerRoot, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
-import {z} from 'zod';
-import {smooth, unit} from './FilmModels';
+import {smooth, unit, type Appearance} from './FilmModels';
 import {BrakeShot, CabinShot, RoadShot} from './FilmShots';
-
-const color = z.string().regex(/^#[0-9a-f]{6}$/i).optional();
-const schema = z.object({
-  version: z.literal(1).optional(),
-  appearance: z.object({
-    skin: color,
-    hairStyle: z.enum(['sidepart', 'quiff', 'buzz', 'curly', 'bob', 'bun', 'bald']).optional(),
-    hairColor: color,
-    eyeColor: color,
-    eyeShape: z.enum(['classic', 'round', 'narrow']).optional(),
-    mouth: z.enum(['smile', 'neutral', 'happy', 'serious']).optional(),
-    facialHair: z.enum(['both', 'mustache', 'goatee', 'none']).optional(),
-    marks: z.boolean().optional(),
-    glasses: z.boolean().optional(),
-    top: z.enum(['formal', 'tee', 'hoodie', 'jacket', 'tie']).optional(),
-    topColor: color,
-    accent: color,
-    pantsColor: color,
-    shoeColor: color,
-    belt: z.boolean().optional(),
-  }),
-});
+import {CastPreview} from './CastPreview';
+import {characterProps, type CharacterProps} from './characters';
+import castExample from '../character/cast.example.json';
 
 const secondsPerShot = 3;
 const backgrounds = {
@@ -32,7 +12,7 @@ const backgrounds = {
   brake: 'radial-gradient(ellipse at 45% 45%, #416273, #1d303d 49%, #101b24 83%)',
 };
 
-function SampleShot({shot, appearance}: {shot: 'road' | 'cabin' | 'brake'; appearance: z.infer<typeof schema>['appearance']}) {
+function SampleShot({shot, appearance}: {shot: 'road' | 'cabin' | 'brake'; appearance: Appearance}) {
   const {fps} = useVideoConfig();
   const time = useCurrentFrame() / fps;
   const progress = unit(time / secondsPerShot);
@@ -45,14 +25,27 @@ function SampleShot({shot, appearance}: {shot: 'road' | 'cabin' | 'brake'; appea
   </AbsoluteFill>;
 }
 
-function Starter({appearance}: z.infer<typeof schema>) {
+function Starter({appearance, characters, leadCharacterId}: CharacterProps) {
   const {fps} = useVideoConfig();
+  const lead = characters?.find(({id}) => id === leadCharacterId) ?? characters?.[0];
+  const driver = lead?.appearance ?? appearance ?? {};
   return <AbsoluteFill>
-    <Sequence name="Forest road" durationInFrames={3 * fps}><SampleShot shot="road" appearance={appearance} /></Sequence>
-    <Sequence name="Character in cockpit" from={3 * fps} durationInFrames={3 * fps}><SampleShot shot="cabin" appearance={appearance} /></Sequence>
-    <Sequence name="Brake assembly" from={6 * fps} durationInFrames={3 * fps}><SampleShot shot="brake" appearance={appearance} /></Sequence>
+    <Sequence name="Forest road" durationInFrames={3 * fps}><SampleShot shot="road" appearance={driver} /></Sequence>
+    <Sequence name="Character in cockpit" from={3 * fps} durationInFrames={3 * fps}><SampleShot shot="cabin" appearance={driver} /></Sequence>
+    <Sequence name="Brake assembly" from={6 * fps} durationInFrames={3 * fps}><SampleShot shot="brake" appearance={driver} /></Sequence>
   </AbsoluteFill>;
 }
 
-registerRoot(() => <Composition id="VerticalExplainer" component={Starter} schema={schema}
-  width={1080} height={1920} fps={30} durationInFrames={270} defaultProps={{appearance: {}}} />);
+const sampleCast = characterProps.parse(castExample);
+
+registerRoot(() => <>
+  <Composition id="VerticalExplainer" component={Starter} schema={characterProps}
+    width={1080} height={1920} fps={30} durationInFrames={270} defaultProps={{appearance: {}}}
+    calculateMetadata={({props}) => ({props: characterProps.parse(props)})} />
+  <Composition id="CharacterPreview" component={CastPreview} schema={characterProps}
+    width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{characters: sampleCast.characters}}
+    calculateMetadata={({props}) => {
+      const cast = characterProps.parse(props);
+      return {props: cast, durationInFrames: cast.characters?.length ?? 1};
+    }} />
+</>);
