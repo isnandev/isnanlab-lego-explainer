@@ -12,7 +12,7 @@ Pasang skill isnanlab-lego-explainer dari repo publik GitHub isnandev/isnanlab-l
 
 3. Jalankan `npx -y skills ls -g`. Periksa lokasi instalasi dan pastikan template Remotion dan Three.js, Character Creator, Human Voice, dan panduan review kualitas tersedia.
 
-4. Jika saya meminta setup TTS lokal, periksa kompatibilitas Python, pip, FFmpeg, dan mesin TTS yang dipilih. Jika saya meminta setup Gemini dan API key belum tersedia, tanyakan dulu sebelum memulai setup dan gunakan mekanisme input rahasia. Billing perlu persetujuan saya.
+4. Setelah skill terpasang, tanyakan kepada saya: “Apakah Anda ingin menyiapkan TTS sekarang? Jika ya, pilih TTS yang sudah tersedia, TTS lokal, atau Gemini.” Tunggu jawaban saya sebelum menyiapkan TTS. Jika saya memilih TTS lokal, periksa kompatibilitas Python, pip, FFmpeg, dan mesin yang dipilih. Jika saya memilih Gemini dan API key belum tersedia, minta key lewat mekanisme input rahasia. Billing perlu persetujuan saya.
 
 5. Laporkan versi yang digunakan, agent yang menerima skill, dan lokasi instalasi. Jelaskan cara memanggil isnanlab-lego-explainer di agent yang saya gunakan. Jika ada kendala, sebutkan langkah yang masih tertunda.
 ```
