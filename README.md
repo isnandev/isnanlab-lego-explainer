@@ -4,13 +4,15 @@ An Agent Skill for cinematic explainers with blocky 3D characters, Remotion, and
 
 ## Install with npx
 
-Run this from the project where you want to use the skill. Authenticate to GitHub with an account that has access to this private repository.
+Run this from the project where you want to use the skill. The repository is public, so GitHub sign-in is optional.
 
 ```sh
-npx -y skills add isnandev/isnanlab-lego-explainer --skill isnanlab-lego-explainer --agent codex --copy --yes
+npx -y skills add isnandev/isnanlab-lego-explainer --skill isnanlab-lego-explainer --agent "*" --copy --yes
 ```
 
-Add `--global` to install for your user across projects. After installation, invoke `$isnanlab-lego-explainer` in Codex or use the skill's name in your prompt. The same package supports other agents through the Skills CLI's `--agent` option. [Skills CLI documentation](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
+Add `--global` to install for your user across projects. To choose specific agents, replace `--agent "*"` with their Skills CLI names or run `npx skills add isnandev/isnanlab-lego-explainer` and select them interactively. After installation, use the skill's name in your agent's prompt. [Skills CLI documentation](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
+
+[Copy the Indonesian setup prompt](INSTALL-PROMPT.md) to have a coding agent check a new computer and verify the installation.
 
 ## What's included
 
